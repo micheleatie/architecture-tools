@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Outils interactifs pour le dessin et l’architecture.">
+  <title>Architecture Tools</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #242725;
+      --muted: #555b56;
+      --rule: #d9dfe6;
+      --accent: #233b57;
+      --active: #eaf1fa;
+      background: #fff;
+      color: var(--ink);
+      font: 15px/1.5 system-ui, sans-serif;
+    }
+    * { box-sizing: border-box }
+    body { margin: 0 }
+    main { max-width: 760px; margin: auto; padding: clamp(44px, 10vw, 106px) 24px }
+    header { display: flex; align-items: center; gap: 10px }
+    h1 { margin: 0; font-size: clamp(29px, 6vw, 47px); font-weight: 500; letter-spacing: -.05em }
+    .tools { margin: 26px 0 0; padding: 0; border-top: 1px solid var(--rule); list-style: none }
+    .tools a {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: center;
+      padding: 18px 12px;
+      border-bottom: 1px solid var(--rule);
+      color: inherit;
+      text-decoration: none;
+    }
+    .tools a:hover { background: var(--active) }
+    .tools a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+    .name { display: block; font-size: 19px; font-weight: 600 }
+    .description { display: block; margin-top: 3px; color: var(--muted) }
+    .arrow { color: var(--accent); font-size: 21px }
+.languages { display: flex; gap: 3px; margin-left: auto }
+.languages a {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  min-height: 31px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.languages a:hover, .languages a[aria-current=true] { color: var(--accent); background: var(--active) }
+.languages a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Architecture Tools</h1>
+      <nav class="languages" aria-label="Langue" data-en-label="Language">
+        <a href="#fr" lang="fr" hreflang="fr" aria-label="Français" aria-current="true">FR</a>
+        <a href="#en" lang="en" hreflang="en" aria-label="English">EN</a>
+      </nav>
+    </header>
+    <ul class="tools">
+      <li>
+        <a href="./perspective/index.html" data-language-path="./perspective/index.html">
+          <span>
+            <span class="name">Perspective</span>
+            <span class="description" data-en="Explore central projection from a floor plan and a viewpoint.">Explorer la projection centrale à partir d’un plan et d’un point de vue.</span>
+          </span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+    </ul>
+  </main>
+<script>
+const languageNodes = [...document.querySelectorAll('[data-en], [data-en-label], [data-en-title]')]
+ .flatMap(element => [['en', 'textContent'], ['enLabel', 'aria-label'], ['enTitle', 'title']]
+  .filter(([key]) => Object.hasOwn(element.dataset, key))
+  .map(([key, target]) => {
+   const fr = target === 'textContent' ? element.textContent : element.getAttribute(target);
+   return { element, target, fr, en: element.dataset[key] };
+  }));
+const languageLinks = [...document.querySelectorAll('.languages a')];
+
+function syncLanguage() {
+ const english = location.hash === '#en';
+ document.documentElement.lang = english ? 'en' : 'fr';
+ for (const {element, target, fr, en} of languageNodes) {
+  const value = english ? en : fr;
+  if (target === 'textContent') element.textContent = value;
+  else element.setAttribute(target, value);
+ }
+ for (const link of languageLinks) {
+  link.setAttribute('aria-current', String(link.hreflang === document.documentElement.lang));
+ }
+ const navigation = document.querySelector('[data-language-path]');
+ navigation.href = navigation.dataset.languagePath + (english ? '#en' : '');
+}
+
+window.addEventListener('hashchange', syncLanguage);
+syncLanguage();
+</script>
+</body>
+</html>
