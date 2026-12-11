@@ -224,7 +224,6 @@ summary { color: var(--accent); font-weight: 550; cursor: pointer }
             <dt class="red">P</dt><dd data-en="Principal point. Where the axis perpendicular to the picture plane meets it.">Point principal. Là où l’axe du regard, perpendiculaire au plan de projection, le rencontre.</dd>
             <dt class="red" data-en="HL">LH</dt><dd data-en="Horizon line. Intersection of the picture plane with the horizontal plane at eye level.">Ligne d’horizon. Intersection du plan de projection et du plan horizontal à hauteur d’œil.</dd>
             <dt data-en="GL">LT</dt><dd data-en="Ground line. Intersection of the picture plane with the ground plane.">Ligne de terre. Intersection du plan de projection et du plan du sol.</dd>
-            <dt data-en="ML">LM</dt><dd data-en="Vertical measuring line. Shows true heights on the picture plane.">Ligne de mesure verticale. Indique les hauteurs à l’échelle du plan de projection.</dd>
             <dt class="blue" data-en="VP U">PF U</dt><dd data-en="Vanishing point for horizontal edges parallel to the blue U axis.">Point de fuite des arêtes horizontales parallèles à l’axe bleu U.</dd>
             <dt class="ochre" data-en="VP V">PF V</dt><dd data-en="Vanishing point for horizontal edges parallel to the ochre V axis.">Point de fuite des arêtes horizontales parallèles à l’axe ocre V.</dd>
           </dl>
@@ -549,14 +548,9 @@ function render(){
   }
  }
  if (transfer) s+=drawWallHeight(transfer,yPP);
- // Keep the general scale separate from the dedicated wall-height diagram.
- if(!measure){
- const ml=1035;let yTop=GL-Math.max(state.wallHeight,state.h)*K;s+=line([ml,yTop],[ml,GL],C.ink,.85)+text([ml, yTop-13],tr('LM','ML'),'label',C.gray,'middle');for(let z=0;z<=state.wallHeight+EPS;z+=.25){let y=GL-z*K,major=Math.abs(z-Math.round(z))<EPS;s+=line([ml-(major?9:4),y],[ml,y],C.gray,.8);if(major)s+=text([ml+7,y+3],z+' m','tiny',C.gray)}
- s+=line([ml-10,h],[ml,h],C.eye,1.3)+text([ml-13,h+4],fmt(state.h)+' m','label',C.eye,'end');
- }
  if(selected&&construct){let t=selected,seg=clipSegment(cam([...t.p,0]),cam([...t.p,t.height]),frustum());if(seg){let [a,b]=seg.map(proj);s+=line(a,b,C.sel,.9,'stroke-dasharray="4 3"')+circle(a,3,'white',C.sel,1.2)+circle(b,3,'white',C.sel,1.2)}s+=text([t.plan[0]+7,t.plan[1]-7],'A','label',C.sel);if(t.q[0]>=frame.l&&t.q[0]<=frame.r&&t.q[1]>=frame.t&&t.q[1]<=frame.b)s+=text([t.q[0]+8,t.q[1]+13],'A′','label',C.sel);s+=`<g pointer-events="none">${drawSection(t)}</g>`}
  s+=text([23,26],tr('Plan','Floor plan'),'caption')+text([23,480],'Perspective','caption');
- let origin=[1068,47],u=rot([1,0],state.angle),v=rot([0,1],state.angle);for(const [d,c,n] of [[u,C.blue,'U'],[v,C.ochre,'V']]){let q=[origin[0]+d[0]*24,origin[1]-d[1]*24];s+=line(origin,q,c,1.3)+text([q[0]+d[0]*7,q[1]-d[1]*7+3],n,'label',c,'middle')}s+=circle(origin,2,'white','#777',.8)+line([1024,112],[1072,112],C.gray,.9)+line([1024,108],[1024,116],C.gray,.9)+line([1048,109],[1048,115],C.gray,.9)+line([1072,108],[1072,116],C.gray,.9)+text([1048,105],'2 m','tiny',C.gray,'middle');
+ let origin=[1068,47],u=rot([1,0],state.angle),v=rot([0,1],state.angle);for(const [d,c,n] of [[u,C.blue,'U'],[v,C.ochre,'V']]){let q=[origin[0]+d[0]*24,origin[1]-d[1]*24];s+=line(origin,q,c,1.3)+text([q[0]+d[0]*7,q[1]-d[1]*7+3],n,'label',c,'middle')}s+=circle(origin,2,'white','#777',.8);
  const active=document.activeElement,focusId=active?.getAttribute?.('data-drag'),focusPoint=active?.getAttribute?.('data-point');sheet.innerHTML=s;
  if(focusId){sheet.querySelector(`[data-drag="${focusId}"]`)?.focus({preventScroll:true})}else if(focusPoint!==null&&focusPoint!==undefined){sheet.querySelector(`[data-point="${focusPoint}"]`)?.focus({preventScroll:true})}
  $('wallHeightRead').textContent=wallHeightLabel();
