@@ -1,41 +1,172 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Furniture Perspective Studio</title>
+<title data-en="Furniture Perspective | Architecture Tools">Perspective du mobilier | Architecture Tools</title>
 <style>
 :root{color-scheme:light;--ink:#242726;--muted:#6d706d;--rule:#d8dbd5;--blue:#356fa8;--ochre:#b37728;--red:#b05059;--ray:#378477;--project:#77659d;--paper:#fff;font:13px/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper)}
 *{box-sizing:border-box}body{margin:0}main{max-width:1800px;margin:auto;padding:16px 24px 12px}header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding-bottom:10px}h1{font:400 29px/1 Futura,"Century Gothic","Helvetica Neue",sans-serif;letter-spacing:-.035em;margin:0}header p{margin:0;color:var(--muted);font-size:12px}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 266px;gap:21px;align-items:start}.drawing{min-width:0;display:flex;justify-content:center;overflow:hidden}#sheet{display:block;width:100%;height:calc(100dvh - 75px);min-height:570px;max-height:1050px;touch-action:none;user-select:none;outline:none}aside{border-left:1px solid var(--rule);padding:10px 0 0 16px;font-size:12px}aside section+section{border-top:1px solid var(--rule);margin-top:9px;padding-top:9px}h2{font:400 15px/1.2 Futura,"Century Gothic","Helvetica Neue",sans-serif;margin:0 0 6px;letter-spacing:.015em}button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}button{background:#fff;border:1px solid var(--rule);padding:5px 7px;white-space:nowrap}button:hover,select:hover{background:#f4f5f2}button[aria-pressed=true]{background:#e8ebe6;border-color:#a6afa5;color:#222}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:2px}select{width:100%;border:1px solid var(--rule);border-radius:0;background:#fff;padding:6px 5px}input[type=range]{display:block;width:100%;height:15px;margin:1px 0 0;background:transparent;appearance:none;-webkit-appearance:none;cursor:ew-resize}input[type=range]::-webkit-slider-runnable-track{height:2px;background:#c9ceca;border-radius:0}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;border:1px solid #59655f;border-radius:50%;background:#fff;margin-top:-4.5px}input[type=range]::-moz-range-track{height:2px;background:#c9ceca}input[type=range]::-moz-range-thumb{width:9px;height:9px;border:1px solid #59655f;border-radius:50%;background:#fff}input[type=range]:hover::-webkit-slider-thumb{background:#59655f}input[type=checkbox]{accent-color:#58675d;margin:0;flex:none;width:13px;height:13px}input:disabled{opacity:.35}output{color:#343b36;font-variant-numeric:tabular-nums;white-space:nowrap}.field{margin:5px 0 0}.field label{display:flex;align-items:center;justify-content:space-between;gap:8px}.field label span{color:var(--muted)}.seg{display:flex;gap:0;flex-wrap:nowrap}.seg button{flex:1;padding:5px 4px;font-size:11px}.seg button+button{border-left:0}.row{display:flex;align-items:center;justify-content:space-between;gap:6px}.row button{flex:1}.subtle{font-size:11px;color:var(--muted);margin:7px 0 0;line-height:1.4}.status{font-size:11px;color:var(--muted);margin:5px 0 0;line-height:1.35}.status:empty{display:none}.status.warn{color:var(--red)}.key{display:grid;grid-template-columns:30px 1fr;gap:3px 8px;align-items:center;margin:0;font-size:11px;line-height:1.23}.key dt{margin:0;text-align:left;font-weight:600;white-space:nowrap}.key dd{margin:0;color:#505450}.key .sample{display:inline-block;width:25px;height:0;border-top:2px solid currentColor;vertical-align:middle}.key .dashed{border-top-style:dashed}.key .dotted{border-top-style:dotted}.key .fine{border-top-width:1px}.key .red{color:var(--red)}.key .blue{color:var(--blue)}.key .ochre{color:var(--ochre)}.key .ray{color:var(--ray)}.key .project{color:var(--project)}.check{display:flex;align-items:center;gap:6px;margin:5px 0;color:#4a4e4b;font-size:11px}.check i{display:inline-block;width:17px;border-top:1.5px dashed currentColor}.check .both{width:17px;height:4px;border-top:1px dashed var(--blue);border-bottom:1px dashed var(--ochre)}.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 #sheet text{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:12px;fill:var(--ink);pointer-events:none}#sheet .caption{font-family:Futura,"Century Gothic","Helvetica Neue",sans-serif;font-size:17px;letter-spacing:.01em}#sheet .tiny{font-size:10px;fill:#777}#sheet .label{font-size:12px;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}#sheet .handle{outline:none;cursor:grab}#sheet .handle:focus .knob,#sheet .handle:hover .knob{stroke-width:2.4}#sheet .handle:focus-visible .focus-ring{stroke:var(--red);stroke-width:1.5;stroke-dasharray:3 2}#sheet .handle[data-drag=pp],#sheet .handle[data-drag=height]{cursor:ns-resize}#sheet .handle[data-drag=rotate]{cursor:grab}#sheet.dragging,#sheet.dragging .handle{cursor:grabbing}#sheet .pick{cursor:crosshair;outline:none}#sheet .pick:focus circle,#sheet .pick:hover circle{stroke:var(--project);stroke-width:2;fill:#fff}#sheet .handle .hitline{stroke:transparent;stroke-width:18;fill:none}#sheet .handle .pp-hit{stroke-width:12}#sheet .handle .focus-ring{fill:none;stroke:none}#sheet .construction{pointer-events:none}#sheet .rotate-background:focus-visible{stroke:var(--red);stroke-width:1;stroke-dasharray:4 4}#sheet .handle:hover .drag-label{fill:var(--red)}
 @media(min-width:851px) and (max-height:820px){aside{padding-top:7px}aside section+section{margin-top:7px;padding-top:7px}.field{margin-top:3px}input[type=range]{height:12px}.key{gap:2px 8px}aside h2{margin-bottom:5px}.subtle{margin-top:5px}.check{margin:4px 0}}@media(max-width:850px){main{padding:10px 12px}header p{display:none}.workspace{grid-template-columns:1fr;gap:8px}aside{border-left:0;border-top:1px solid var(--rule);padding:12px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}aside section+section{margin:0;padding:0;border:0}#sheet{height:auto;min-height:0;max-height:none;min-width:660px}.drawing{overflow-x:auto;justify-content:flex-start}}@media(max-width:460px){aside{grid-template-columns:1fr}}@media print{main{padding:0}.workspace{grid-template-columns:1fr 170px;gap:10px}aside{font-size:10px;padding:5px 0 0 10px}aside section:not(.legend-section){display:none}#sheet{height:auto;min-height:0;max-height:none}#sheet .ui{display:none}}
+header { flex-wrap: wrap; column-gap: 20px }
+header a { color: var(--blue); text-decoration: none }
+header a:hover { text-decoration: underline }
+header a:focus-visible { outline: 2px solid var(--red); outline-offset: 3px }
+.languages { display: flex; gap: 3px; margin-left: auto }
+.languages a { display: grid; place-items: center; min-width: 32px; min-height: 31px; font-size: 12px; font-weight: 600 }
+.languages a[aria-current=true] { color: var(--ink); background: #e8ebe6 }
+@media (max-width: 600px) {
+  header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center }
+  header h1 { grid-column: 1 / -1; grid-row: 2 }
+  .languages { grid-column: 2; grid-row: 1 }
+}
+@media print { header a, .languages { display: none } }
 </style>
 </head>
 <body>
 <main>
-<header><h1>Furniture Perspective</h1><p>Plan and central projection</p></header>
+<header>
+  <a href="../index.html" data-language-path="../index.html">← Architecture Tools</a>
+  <h1 data-en="Furniture Perspective">Perspective du mobilier</h1>
+  <p data-en="Plan and central projection">Plan et projection centrale</p>
+  <nav class="languages" aria-label="Langue" data-en-label="Language">
+    <a href="#fr" lang="fr" hreflang="fr" aria-label="Français" aria-current="true">FR</a>
+    <a href="#en" lang="en" hreflang="en" aria-label="English">EN</a>
+  </nav>
+</header>
 <div class="workspace">
-<div class="drawing"><svg id="sheet" viewBox="0 0 1120 830" role="group" aria-label="Interactive architectural plan and perspective construction"></svg></div>
-<aside aria-label="Drawing controls and legend">
-<section><h2>Furniture</h2><select id="furniture"><option value="chair">Chair</option><option value="table">Table</option><option value="stool">Stool</option><option value="cabinet">Cabinet</option><option value="bed">Bed</option><option value="box">Simple box</option><option value="sofa">Sofa / Canapé</option><option value="armchair">Armchair / Fauteuil</option><option value="bookshelf">Bookshelf / Bibliothèque</option><option value="desk">Desk / Bureau</option><option value="coffee">Coffee table / Table basse</option><option value="bench">Bench / Banc</option><option value="dresser">Chest of drawers / Commode</option><option value="tv">TV stand / Meuble TV</option><option value="nightstand">Nightstand / Chevet</option><option value="counter">Kitchen island / Îlot de cuisine</option><option value="stairs">Steps / Escalier</option><option value="bunk">Bunk bed / Lit superposé</option><option value="shelf">Open console / Console ouverte</option><option value="barstool">Bar stool / Tabouret haut</option></select><div class="field"><label>Width (m)<output id="fwRead"></output></label><input id="fw" type="range" min=".3" max="5" step=".05"></div><div class="field"><label>Depth (m)<output id="fdRead"></output></label><input id="fd" type="range" min=".3" max="5" step=".05"></div><div class="field"><label>Height (m)<output id="fhRead"></output></label><input id="fh" type="range" min=".3" max="2.5" step=".05"></div></section><section><h2>View</h2><label class="sr" for="preset">Scene preset</label><select id="preset"><option value="reference">Reference furniture</option><option value="corridor">One-point view</option><option value="balanced">Balanced two-point (45°)</option><option value="wide">Short projection distance</option><option value="long">Long projection distance</option><option value="low">Low eye level</option><option value="high">High eye level</option><option value="outside">Exterior approach</option><option value="custom" disabled>Custom view</option></select>
-<div class="field"><label for="angle"><span>Plan rotation</span><output id="angleRead" for="angle"></output></label><input id="angle" type="range" min="-180" max="180" step="1" value="27"></div>
-<div class="field"><label for="distance"><span>SP–PP distance</span><output id="distanceRead" for="distance"></output></label><input id="distance" type="range" min=".7" max="15" step=".05"></div>
-<div class="field"><label for="eyeHeight"><span>Eye height</span><output id="heightRead" for="eyeHeight"></output></label><input id="eyeHeight" type="range" min=".3" max="2.5" step=".05"></div>
-<div class="field"><label for="offset"><span>Station point offset</span><output id="offsetRead" for="offset"></output></label><input id="offset" type="range" min="-5" max="5" step=".05"></div>
-<p class="subtle"><span id="typeRead"></span> · Drag inside the plan to move, outside to rotate. SP, PP and HL are draggable.</p></section>
-<section><h2>Construction</h2><div class="seg" id="construction" role="group" aria-label="Construction line detail"><button data-construction="key" aria-pressed="true">Key</button><button data-construction="all" aria-pressed="false">All</button><button data-construction="selected" aria-pressed="false">Point</button><button data-construction="none" aria-pressed="false">Off</button></div>
-<label class="check"><input type="checkbox" id="rays" checked><i style="color:var(--ray)"></i> Sight rays</label><label class="check"><input type="checkbox" id="projectors" checked><i style="color:var(--project)"></i> Vertical projectors</label><label class="check"><input type="checkbox" id="convergence" checked><i class="both"></i> Vanishing-point guides</label><label class="check"><input type="checkbox" id="ppGround" checked><i style="color:#b43e79"></i> PP → GL · furniture footprint intersections</label><label class="check"><input type="checkbox" id="heightTransfer" checked><i style="color:#b43e79"></i> Bounding height / VP transfer (selected corner)</label><p class="subtle">Pink: footprint cuts on PP, transferred vertically to GL. Select a corner to see its measuring lines (including footprint edge extensions).</p><p class="subtle" id="constructionInfo">Select a corner to trace it.</p></section>
-<section><h2>Surface</h2><div class="seg" role="group" aria-label="Floor treatment"><button data-floor="none">Off</button><button data-floor="plain">Plain</button><button data-floor="grid">Grid</button><button data-floor="checker">Checkered</button></div><p class="subtle">Grid / tiles: 0.5 m × 0.5 m</p><div class="field row"><button id="wire" aria-pressed="false">Wireframe</button><button id="reset">Reset</button></div><p class="status" id="notice" role="status"></p></section>
-<section class="legend-section"><h2>Drawing key</h2><dl class="key"><dt class="red">SP</dt><dd>Station point (observer)</dd><dt class="red">PP</dt><dd>Picture plane</dd><dt class="red">P</dt><dd>Principal point</dd><dt class="red">HL</dt><dd>Horizon line (eye level)</dd><dt>GL</dt><dd>Ground line</dd><dt style="color:#b43e79">I / G</dt><dd>Wall line at PP / corresponding point on GL</dd><dt class="blue">VP U</dt><dd>Vanishing point, blue edges</dd><dt class="ochre">VP V</dt><dd>Vanishing point, ochre edges</dd></dl><p class="subtle">∞ = direction parallel to PP; off-sheet guides are clipped.</p></section>
-</aside></div>
+  <div class="drawing">
+    <svg id="sheet" viewBox="0 0 1120 830" role="group" aria-labelledby="sheet-title" aria-describedby="sheet-description"></svg>
+  </div>
+  <aside aria-label="Commandes et légende du dessin" data-en-label="Drawing controls and legend">
+    <section>
+      <h2><label for="furniture" data-en="Furniture">Mobilier</label></h2>
+      <select id="furniture">
+        <option value="chair" data-en="Chair">Chaise</option>
+        <option value="table" data-en="Table">Table</option>
+        <option value="stool" data-en="Stool">Tabouret</option>
+        <option value="cabinet" data-en="Cabinet">Armoire</option>
+        <option value="bed" data-en="Bed">Lit</option>
+        <option value="box" data-en="Simple box">Boîte simple</option>
+        <option value="sofa" data-en="Sofa">Canapé</option>
+        <option value="armchair" data-en="Armchair">Fauteuil</option>
+        <option value="bookshelf" data-en="Bookshelf">Bibliothèque</option>
+        <option value="desk" data-en="Desk">Bureau</option>
+        <option value="coffee" data-en="Coffee table">Table basse</option>
+        <option value="bench" data-en="Bench">Banc</option>
+        <option value="dresser" data-en="Chest of drawers">Commode</option>
+        <option value="tv" data-en="TV stand">Meuble TV</option>
+        <option value="nightstand" data-en="Bedside table">Table de chevet</option>
+        <option value="counter" data-en="Kitchen island">Îlot de cuisine</option>
+        <option value="stairs" data-en="Steps">Escalier</option>
+        <option value="bunk" data-en="Bunk bed">Lit superposé</option>
+        <option value="shelf" data-en="Open console">Console ouverte</option>
+        <option value="barstool" data-en="Bar stool">Tabouret haut</option>
+      </select>
+      <div class="field">
+        <label for="fw"><span data-en="Width">Largeur</span><output id="fwRead" for="fw"></output></label>
+        <input id="fw" type="range" min=".3" max="5" step=".05">
+      </div>
+      <div class="field">
+        <label for="fd"><span data-en="Depth">Profondeur</span><output id="fdRead" for="fd"></output></label>
+        <input id="fd" type="range" min=".3" max="5" step=".05">
+      </div>
+      <div class="field">
+        <label for="fh"><span data-en="Height">Hauteur</span><output id="fhRead" for="fh"></output></label>
+        <input id="fh" type="range" min=".3" max="2.5" step=".05">
+      </div>
+    </section>
+    <section>
+      <h2 data-en="Viewpoint">Point de vue</h2>
+      <label class="sr" for="preset" data-en="View preset">Vue prédéfinie</label>
+      <select id="preset">
+        <option value="reference" data-en="Reference view">Vue de référence</option>
+        <option value="corridor" data-en="One-point view">Vue à un point de fuite</option>
+        <option value="balanced" data-en="Two-point view at 45°">Vue à deux points de fuite à 45°</option>
+        <option value="wide" data-en="Short projection distance">Distance de projection courte</option>
+        <option value="long" data-en="Long projection distance">Distance de projection longue</option>
+        <option value="low" data-en="Low eye level">Œil bas</option>
+        <option value="high" data-en="High eye level">Œil haut</option>
+        <option value="outside" data-en="Exterior viewpoint">Point de vue extérieur</option>
+        <option value="custom" data-en="Custom view" disabled>Vue personnalisée</option>
+      </select>
+      <div class="field">
+        <label for="angle"><span data-en="Plan rotation">Rotation du plan</span><output id="angleRead" for="angle"></output></label>
+        <input id="angle" type="range" min="-180" max="180" step="1" value="27">
+      </div>
+      <div class="field">
+        <label for="distance"><span data-en="Projection distance">Distance de projection</span><output id="distanceRead" for="distance"></output></label>
+        <input id="distance" type="range" min=".7" max="15" step=".05">
+      </div>
+      <div class="field">
+        <label for="eyeHeight"><span data-en="Eye height">Hauteur de l’œil</span><output id="heightRead" for="eyeHeight"></output></label>
+        <input id="eyeHeight" type="range" min=".3" max="2.5" step=".05">
+      </div>
+      <div class="field">
+        <label for="offset"><span data-en="Lateral eye position">Position latérale de l’œil</span><output id="offsetRead" for="offset"></output></label>
+        <input id="offset" type="range" min="-5" max="5" step=".05">
+      </div>
+      <p class="subtle"><span id="typeRead"></span> · <span data-en="Drag inside the plan to move it and outside it to rotate. The station point, picture plane and horizon line can also be dragged.">Glissez à l’intérieur du plan pour le déplacer et à l’extérieur pour le faire pivoter. Le point de station, la trace du plan de projection et la ligne d’horizon sont aussi déplaçables.</span></p>
+    </section>
+    <section>
+      <h2 data-en="Construction lines">Tracés de construction</h2>
+      <div class="seg" id="construction" role="group" aria-label="Tracés de construction" data-en-label="Construction lines">
+        <button data-construction="key" aria-pressed="true" data-en="Key">Repères</button>
+        <button data-construction="all" aria-pressed="false" data-en="All">Tous</button>
+        <button data-construction="selected" aria-pressed="false" data-en="Point">Point</button>
+        <button data-construction="none" aria-pressed="false" data-en="Hidden">Masqués</button>
+      </div>
+      <label class="check"><input type="checkbox" id="rays" checked><i style="color:var(--ray)"></i><span data-en="Sight rays">Rayons visuels</span></label>
+      <label class="check"><input type="checkbox" id="projectors" checked><i style="color:var(--project)"></i><span data-en="Vertical transfer lines">Lignes de rappel verticales</span></label>
+      <label class="check"><input type="checkbox" id="convergence" checked><i class="both"></i><span data-en="Vanishing-point guides">Fuyantes et points de fuite</span></label>
+      <label class="check"><input type="checkbox" id="ppGround" checked><i style="color:#b43e79"></i><span data-en="Transfer footprint intersections to the ground line">Report des intersections de l’emprise sur la ligne de terre</span></label>
+      <label class="check"><input type="checkbox" id="heightTransfer" checked><i style="color:#b43e79"></i><span data-en="Height transfer for the selected corner">Report de la hauteur du sommet sélectionné</span></label>
+      <p class="subtle" data-en="The pink lines transfer the intersections of the furniture footprint and the picture plane onto the ground line. Select a corner to see how its height is transferred.">Les tracés roses reportent sur la ligne de terre les intersections de l’emprise du meuble avec le plan de projection. Sélectionnez un sommet pour voir comment sa hauteur est reportée.</p>
+      <p class="subtle" id="constructionInfo"></p>
+    </section>
+    <section>
+      <h2 data-en="Floor">Sol</h2>
+      <div class="seg" role="group" aria-label="Représentation du sol" data-en-label="Floor treatment">
+        <button data-floor="none" data-en="Hidden">Masqué</button>
+        <button data-floor="plain" data-en="Plain">Uni</button>
+        <button data-floor="grid" data-en="Grid">Grille</button>
+        <button data-floor="checker" data-en="Checkered">Damier</button>
+      </div>
+      <p class="subtle" data-en="Grid spacing and tile size of 0.5 m × 0.5 m.">Mailles et carreaux de 0,5 m × 0,5 m.</p>
+      <div class="field row">
+        <button id="wire" aria-pressed="false" data-en="Wireframe">Filaire</button>
+        <button id="reset" data-en="Reset">Réinitialiser</button>
+      </div>
+      <p class="status" id="notice" role="status"></p>
+    </section>
+    <section class="legend-section">
+      <h2 data-en="Drawing key">Légende du dessin</h2>
+      <dl class="key">
+        <dt class="red" data-en="SP">PS</dt><dd data-en="Station point (observer)">Point de station (observateur)</dd>
+        <dt class="red">PP</dt><dd data-en="Picture plane">Plan de projection</dd>
+        <dt class="red">P</dt><dd data-en="Principal point">Point principal</dd>
+        <dt class="red" data-en="HL">LH</dt><dd data-en="Horizon line (eye level)">Ligne d’horizon (hauteur de l’œil)</dd>
+        <dt data-en="GL">LT</dt><dd data-en="Ground line">Ligne de terre</dd>
+        <dt style="color:#b43e79">I / G</dt><dd data-en="Intersection on the picture plane and corresponding point on the ground line">Intersection sur le plan de projection et point correspondant sur la ligne de terre</dd>
+        <dt class="blue" data-en="VP U">PF U</dt><dd data-en="Vanishing point for the blue edges">Point de fuite des arêtes bleues</dd>
+        <dt class="ochre" data-en="VP V">PF V</dt><dd data-en="Vanishing point for the ochre edges">Point de fuite des arêtes ocre</dd>
+      </dl>
+      <p class="subtle" data-en="∞ marks a direction parallel to the picture plane. Guides outside the drawing frame are clipped.">∞ indique une direction parallèle au plan de projection. Les tracés hors du cadre sont coupés.</p>
+    </section>
+  </aside>
+</div>
 </main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), sheet=$('sheet');
+let numberFormat, angleFormat;
+const tr = (fr, en) => document.documentElement.lang === 'en' ? en : fr;
+const fmt = value => numberFormat.format(value);
 const W=1120,H=830,K=100,OX=560,OY=245,GL=727,frame={l:150,r:970,t:488,b:806};
 const C={ink:'#292929',gray:'#8a8a86',light:'#cccac5',blue:'#356fa8',ochre:'#b37728',eye:'#b05059',ray:'#378477',project:'#77659d',sel:'#a33d82',paper:'#fff'};
 const PIVOT=[0,0],EYE_LOCAL=[0,-2.5],WALL_H=3.35,DOOR_H=2.15,EPS=1e-8;
-const rad=a=>a*Math.PI/180,clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),fmt=(n,d=2)=>Number(n.toFixed(d)).toString(),f=n=>Number.isFinite(n)?Number(n.toFixed(3)):0;
+const rad=a=>a*Math.PI/180,clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),f=n=>Number.isFinite(n)?Number(n.toFixed(3)):0;
 const add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),cross=(a,b)=>a[0]*b[1]-a[1]*b[0];
 function rot(p,a){let c=Math.cos(rad(a)),s=Math.sin(rad(a));return [c*p[0]+s*p[1],-s*p[0]+c*p[1]]}
 function world(p,s=state){const r=rot(sub(p.slice(0,2),PIVOT),s.angle);return [r[0]+s.center[0],r[1]+s.center[1],p[2]??0]}
@@ -155,8 +286,8 @@ function convergenceGuides(view,V,h,selected){if(!state.convergence)return '';le
  s+=sheetLine(start,target,color,width,attr)
  }}return s}
 function projectionTrace(t,eye,yPP,strong=false){let s='',alpha=strong?.98:state.construction==='all'?.55:.78,end=t.depth<dist()?t.at:t.plan;if(state.rays)s+=sheetLine(eye,end,C.ray,strong?1.5:.78,`stroke-dasharray="${strong?'5 3':'3 3'}" opacity="${alpha}"`);if(state.projectors)s+=sheetLine(t.at,t.q,C.project,strong?1.5:.78,`stroke-dasharray="${strong?'5 3':'2 4'}" opacity="${alpha}"`);return s}
-function vpLabels(V,h,P){let s='';for(let i=0;i<2;i++){let v=V[i],color=axisColor(i),name=i===0?'VP U':'VP V',p=[clamp(v.x,25,W-25),h],outside=!v.finite||v.x<25||v.x>W-25;
- if(outside){let sign=v.x<0?-1:1;s+=arrow(p,sign,color);if(!v.finite)s+=arrow([sign<0?W-25:25,h],-sign,color);let x=sign<0?150:980,y=h-15-i*19;s+=line(p,[x,y+3],color,.65,'stroke-dasharray="2 3" opacity=".8"')+text([x,y],name+(v.finite?' · off sheet':' · ∞'),'label',color,sign<0?'start':'end')}
+function vpLabels(V,h,P){let s='';for(let i=0;i<2;i++){let v=V[i],color=axisColor(i),name=i===0?tr('PF U','VP U'):tr('PF V','VP V'),p=[clamp(v.x,25,W-25),h],outside=!v.finite||v.x<25||v.x>W-25;
+ if(outside){let sign=v.x<0?-1:1;s+=arrow(p,sign,color);if(!v.finite)s+=arrow([sign<0?W-25:25,h],-sign,color);let x=sign<0?150:980,y=h-15-i*19;s+=line(p,[x,y+3],color,.65,'stroke-dasharray="2 3" opacity=".8"')+text([x,y],name+(v.finite?tr(' · hors cadre',' · off sheet'):' · ∞'),'label',color,sign<0?'start':'end')}
  else{let same=Math.abs(v.x-P[0])<.1;s+=circle(p,3.8,'white',color,1.5);let x=clamp(v.x,155,985),y=h-15-i*19;if(Math.abs(x-p[0])>1)s+=line(p,[x,y+3],color,.65,'stroke-dasharray="2 3"');s+=text([x,y],name+(same?' = P':''),'label',color,'middle')}}return s}
 
 // PP is a vertical plane: its intersection with the horizontal ground is GL.
@@ -170,8 +301,8 @@ function ppCuts(yPP){
  }
  let xs=unique(cuts).map(X).filter(x=>x>=15&&x<=W-15),s='';
  for(let i=0;i<xs.length;i++){let x=xs[i],a=[x,yPP],b=[x,GL];s+=sheetLine(a,b,cutColor,1,'stroke-dasharray="6 4" opacity=".8"')+circle(a,3,'white',cutColor,1.3)+circle(b,3,'white',cutColor,1.3);}
- if(xs.length)s+=text([25,GL+33],`PP → GL: ${xs.length} footprint intersections`,'label',cutColor);
- else s+=text([25,GL+33],'PP → GL: no footprint intersection','label',cutColor);
+ if(xs.length)s+=text([25,GL+33],tr(`PP → LT · ${xs.length} ${xs.length === 1 ? 'intersection' : 'intersections'} avec l’emprise`, `PP → GL · ${xs.length} footprint ${xs.length === 1 ? 'intersection' : 'intersections'}`),'label',cutColor);
+ else s+=text([25,GL+33],tr('PP → LT · aucune intersection avec l’emprise','PP → GL · no footprint intersection'),'label',cutColor);
  return s;
 }
 function footprintEdges(){return FOOT.map((p,i)=>({a:[...p,0],b:[...FOOT[(i+1)%4],0],axis:i%2}));}
@@ -191,12 +322,12 @@ function measuringTransfer(t,yPP){
 }
 
 function render(){const yPP=Y(state.pp),eye=plan(state.eye),h=hl(),P=[eye[0],h],V=[vp(0),vp(1)],all=state.construction==='all',key=state.construction==='key',construct=state.construction!=='none',view=drawPerspective(),selected=state.selected===null?null:trace(candidates[state.selected]);
- let s=`<title>Plan and perspective of a piece of furniture</title><desc>Drag inside the plan to translate it, drag outside to rotate, or move the station point, picture plane and horizon line. The perspective is projected from the same model.</desc><defs><clipPath id="planClip"><rect x="12" y="6" width="1096" height="461"/></clipPath><clipPath id="perspClip"><rect x="${frame.l}" y="${frame.t}" width="${frame.r-frame.l}" height="${frame.b-frame.t}"/></clipPath><clipPath id="sheetClip"><rect x="12" y="6" width="1096" height="810"/></clipPath></defs>`;
+ let s=`<title id="sheet-title">${tr('Plan et perspective d’un meuble','Plan and perspective of a piece of furniture')}</title><desc id="sheet-description">${tr('Déplacez ou faites pivoter le plan. Le point de station, la trace du plan de projection et la ligne d’horizon sont déplaçables. La perspective se construit à partir du même modèle.','Move or rotate the floor plan. You can also move the station point, the picture plane and the horizon line. The perspective is projected from the same model.')}</desc><defs><clipPath id="planClip"><rect x="12" y="6" width="1096" height="461"/></clipPath><clipPath id="perspClip"><rect x="${frame.l}" y="${frame.t}" width="${frame.r-frame.l}" height="${frame.b-frame.t}"/></clipPath><clipPath id="sheetClip"><rect x="12" y="6" width="1096" height="810"/></clipPath></defs>`;
  // Stable plan panel; blank space outside the actual footprint is the rotation area.
- s+=handle('rotate','Rotate plan by dragging outside its perimeter',`<rect class="rotate-background" x="12" y="6" width="1096" height="461" fill="transparent"/>`);
+ s+=handle('rotate',tr('Faire pivoter le plan en glissant à l’extérieur','Rotate the plan by dragging outside its perimeter'),`<rect class="rotate-background" x="12" y="6" width="1096" height="461" fill="transparent"/>`);
  let traces=[],forward=candidates.map(trace).filter(Boolean);if(all)traces=forward;else if(key){for(const t of forward){if(t.at[0]<15||t.at[0]>W-15)continue;if(!state.wire&&!visiblePoint(t.p.concat(0),view.faces)&&!visiblePoint(t.p.concat(t.height),view.faces))continue;if(traces.some(v=>Math.abs(v.at[0]-t.at[0])<9))continue;traces.push(t)}traces=traces.slice(0,14)}
  let ps=drawFloor(true);for(const B of solids.slice().sort((a,b)=>a.hi[2]-b.hi[2])){let [x,y]=B.lo,[xx,yy]=B.hi;ps+=polygon([[x,y],[xx,y],[xx,yy],[x,yy]].map(screenLocal),B.kind==='back'||B.kind==='headboard'?'#d4d8d2':'#eeefeb',C.ink,1.1);}for(const E of footprintEdges())ps+=line(screenLocal(E.a),screenLocal(E.b),axisColor(E.axis),1.5,'stroke-dasharray="5 3"');
- const center=plan(state.center);s+=`<g clip-path="url(#planClip)">${handle('plan','Move floor plan',polygon(FOOT.map(screenLocal),'transparent','transparent',9)+`<g pointer-events="none">${ps}</g>`)}<g pointer-events="none">${crosshair(center,5,'#aaa',.65)}</g></g>`;
+ const center=plan(state.center);s+=`<g clip-path="url(#planClip)">${handle('plan',tr('Déplacer le plan','Move the floor plan'),polygon(FOOT.map(screenLocal),'transparent','transparent',9)+`<g pointer-events="none">${ps}</g>`)}<g pointer-events="none">${crosshair(center,5,'#aaa',.65)}</g></g>`;
  // Perspective drawing goes behind the construction, so guides remain visible.
  s+=`<rect x="${frame.l}" y="${frame.t}" width="${frame.r-frame.l}" height="${frame.b-frame.t}" fill="white"/><g clip-path="url(#perspClip)">${view.svg}</g>`;
  let guides='';if(construct){for(const t of traces){if(selected&&t.p===selected.p)continue;guides+=projectionTrace(t,eye,yPP)}if(state.convergence){guides+=sheetLine(eye,[eye[0],yPP],C.eye,.85,dash)+sheetLine([eye[0],yPP],[eye[0],h],C.eye,.8,'stroke-dasharray="2 4" opacity=".75"');for(let i=0;i<2;i++){let v=V[i],color=axisColor(i);if(v.finite){guides+=sheetLine(eye,[v.x,yPP],color,1.2,'stroke-dasharray="6 4"');guides+=sheetLine([v.x,yPP],[v.x,h],color,1.05,'stroke-dasharray="5 4" opacity=".88"')}else guides+=line([18,eye[1]],[W-18,eye[1]],color,1.05,'stroke-dasharray="6 5"')}guides+=convergenceGuides(view,V,h,selected)}if(selected)guides+=projectionTrace(selected,eye,yPP,true)+circle(selected.at,3.3,'white',C.project,1.4)+circle(selected.plan,3.2,'white',C.sel,1.4)}
@@ -204,24 +335,33 @@ function render(){const yPP=Y(state.pp),eye=plan(state.eye),h=hl(),P=[eye[0],h],
  s+=`<g class="construction" clip-path="url(#sheetClip)">${guides}</g>`;
  s+=`<rect x="${frame.l}" y="${frame.t}" width="${frame.r-frame.l}" height="${frame.b-frame.t}" fill="none" stroke="${C.ink}" stroke-width=".95" pointer-events="none"/>`;
  // Reference lines and direct manipulation handles.
- s+=handle('pp','Drag picture plane',line([22,yPP],[W-22,yPP],C.eye,1.15)+line([22,yPP],[W-22,yPP],'transparent',12,'class="hitline pp-hit"')+text([24,yPP-8],'PP · Picture plane','label',C.eye)+circle([W-28,yPP],4,'white',C.eye,1,'class="knob"'));
+ s+=handle('pp',tr('Déplacer la trace du plan de projection','Move the picture plane'),line([22,yPP],[W-22,yPP],C.eye,1.15)+line([22,yPP],[W-22,yPP],'transparent',12,'class="hitline pp-hit"')+text([24,yPP-8],tr('PP · Trace du plan de projection','PP · Picture plane'),'label',C.eye)+circle([W-28,yPP],4,'white',C.eye,1,'class="knob"'));
  if(construct&&state.convergence){for(let i=0;i<2;i++){let v=V[i];if(v.finite&&v.x>=22&&v.x<=W-22)s+=circle([v.x,yPP],3.2,'white',axisColor(i),1.2,'pointer-events="none"')}s+=circle([eye[0],yPP],2.7,'white',C.eye,.9,'pointer-events="none"')}
- if(construct){for(let i=0;i<candidates.length;i++){let p=screenLocal(candidates[i]);if(p[1]<7||p[1]>464||p[0]<12||p[0]>W-12)continue;s+=`<g class="pick" data-point="${i}" tabindex="${(state.selected??0)===i?0:-1}" role="button" aria-label="Trace plan point ${i+1}">${circle(p,6,'transparent')}${circle(p,state.selected===i?3.5:1.6,state.selected===i?'white':state.construction==='selected'?'white':'transparent',state.selected===i?C.sel:state.construction==='selected'?C.project:'transparent',1.2)}</g>`}}
- s+=handle('eye','Move station point',circle(eye,15,'transparent')+circle(eye,6.5,'white',C.eye,1.35,'class="knob"')+crosshair(eye,10,C.eye,1.1)+circle(eye,12,'none','none',1,'class="focus-ring"')+text([eye[0]+(eye[0]>W-165?-14:14),eye[1]+15],'SP · Station point','label',C.eye,eye[0]>W-165?'end':'start'));
- s+=line([22,GL],[W-22,GL],'#8c908c',.85,'stroke-dasharray="3 4"')+text([24,GL+16],'GL · Ground line','label','#6f726e');
- s+=handle('height','Drag horizon to change eye height',line([22,h],[W-22,h],C.eye,1.05,'stroke-dasharray="5 4"')+line([22,h],[W-22,h],'transparent',18,'class="hitline"')+text([24,h-7],'HL · Horizon','label',C.eye)+circle([W-28,h],4,'white',C.eye,1,'class="knob"'));
+ if(construct){for(let i=0;i<candidates.length;i++){let p=screenLocal(candidates[i]);if(p[1]<7||p[1]>464||p[0]<12||p[0]>W-12)continue;s+=`<g class="pick" data-point="${i}" tabindex="${(state.selected??0)===i?0:-1}" role="button" aria-label="${tr('Tracer le sommet','Trace plan point')} ${i+1}">${circle(p,6,'transparent')}${circle(p,state.selected===i?3.5:1.6,state.selected===i?'white':state.construction==='selected'?'white':'transparent',state.selected===i?C.sel:state.construction==='selected'?C.project:'transparent',1.2)}</g>`}}
+ s+=handle('eye',tr('Déplacer le point de station','Move the station point'),circle(eye,15,'transparent')+circle(eye,6.5,'white',C.eye,1.35,'class="knob"')+crosshair(eye,10,C.eye,1.1)+circle(eye,12,'none','none',1,'class="focus-ring"')+text([eye[0]+(eye[0]>W-165?-14:14),eye[1]+15],tr('PS · Point de station','SP · Station point'),'label',C.eye,eye[0]>W-165?'end':'start'));
+ s+=line([22,GL],[W-22,GL],'#8c908c',.85,'stroke-dasharray="3 4"')+text([24,GL+16],tr('LT · Ligne de terre','GL · Ground line'),'label','#6f726e');
+ s+=handle('height',tr('Déplacer l’horizon pour modifier la hauteur de l’œil','Drag the horizon to change eye height'),line([22,h],[W-22,h],C.eye,1.05,'stroke-dasharray="5 4"')+line([22,h],[W-22,h],'transparent',18,'class="hitline"')+text([24,h-7],tr('LH · Ligne d’horizon','HL · Horizon line'),'label',C.eye)+circle([W-28,h],4,'white',C.eye,1,'class="knob"'));
  if(construct&&state.convergence)s+=vpLabels(V,h,P);s+=circle(P,3.5,'white',C.eye,1.2,'pointer-events="none"')+text([P[0],h+18],'P','label',C.eye,'middle');
  if(selected&&construct){let t=selected,seg=clipSegment(cam([...t.p,0]),cam([...t.p,t.height]),frustum());if(seg){let [a,b]=seg.map(proj);s+=line(a,b,C.sel,1.65,'stroke-dasharray="4 3"')+circle(a,3,'white',C.sel,1.2)+circle(b,3,'white',C.sel,1.2)}s+=text([t.plan[0]+7,t.plan[1]-7],'A','label',C.sel);if(t.q[0]>=frame.l&&t.q[0]<=frame.r&&t.q[1]>=frame.t&&t.q[1]<=frame.b)s+=text([t.q[0]+8,t.q[1]+13],'A′','label',C.sel);s+=`<g pointer-events="none">${drawSection(t)}</g>`}
- s+=text([23,26],'Plan','caption')+text([23,44],'Drag outside to rotate','tiny')+text([23,480],'Perspective','caption');
+ s+=text([23,26],tr('Plan','Floor plan'),'caption')+text([23,44],tr('Glisser à l’extérieur pour faire pivoter','Drag outside to rotate'),'tiny')+text([23,480],'Perspective','caption');
  let origin=[1068,47],u=rot([1,0],state.angle),v=rot([0,1],state.angle);for(const [d,c,n] of [[u,C.blue,'U'],[v,C.ochre,'V']]){let q=[origin[0]+d[0]*24,origin[1]-d[1]*24];s+=line(origin,q,c,1.3)+text([q[0]+d[0]*7,q[1]-d[1]*7+3],n,'label',c,'middle')}s+=circle(origin,2,'white','#777',.8);
  const active=document.activeElement,focusId=active?.getAttribute?.('data-drag'),focusPoint=active?.getAttribute?.('data-point');sheet.innerHTML=s;
  if(focusId){sheet.querySelector(`[data-drag="${focusId}"]`)?.focus({preventScroll:true})}else if(focusPoint!==null&&focusPoint!==undefined){sheet.querySelector(`[data-point="${focusPoint}"]`)?.focus({preventScroll:true})}
- for(const [i,id] of ['fw','fd','fh'].entries()){$(id).value=dims[i];$(id+'Read').textContent=fmt(dims[i])+' m'}$('angleRead').textContent=fmt(state.angle,1)+'°';$('distanceRead').textContent=fmt(dist())+' m';$('heightRead').textContent=fmt(state.h)+' m';$('offsetRead').textContent=fmt(state.eye[0])+' m';$('typeRead').textContent=V.some(v=>!v.finite)?'One-point perspective':'Two-point perspective';let notice=eyeInside()?'Station point is inside the furniture; wireframe shown.':state.selected!==null&&!selected?'Selected point is behind the observer.':'';$('notice').textContent=notice;$('notice').classList.toggle('warn',!!notice);
+ for(const [i,id] of ['fw','fd','fh'].entries()){$(id).value=dims[i];$(id+'Read').textContent=fmt(dims[i])+' m'}$('angleRead').textContent=angleFormat.format(state.angle)+'°';$('distanceRead').textContent=fmt(dist())+' m';$('heightRead').textContent=fmt(state.h)+' m';$('offsetRead').textContent=fmt(state.eye[0])+' m';$('typeRead').textContent=V.some(v=>!v.finite)?tr('Perspective à un point de fuite','One-point perspective'):tr('Perspective à deux points de fuite','Two-point perspective');let notice=eyeInside()?tr('Le point de station est à l’intérieur du meuble. Affichage en filaire.','The station point is inside the furniture. Wireframe view is active.'):state.selected!==null&&!selected?tr('Le point sélectionné est derrière l’observateur.','The selected point is behind the observer.'):'';$('notice').textContent=notice;$('notice').classList.toggle('warn',!!notice);
  $('angle').value=state.angle;$('distance').min=Math.max(.7,(OY-444)/K-state.eye[1]);$('distance').max=(OY-34)/K-state.eye[1];$('distance').value=dist();$('eyeHeight').value=state.h;$('offset').value=state.eye[0];$('preset').value=state.preset;
  for(const b of document.querySelectorAll('[data-construction]'))b.setAttribute('aria-pressed',String(b.dataset.construction===state.construction));for(const b of document.querySelectorAll('[data-floor]'))b.setAttribute('aria-pressed',String(b.dataset.floor===state.floor));for(const id of ['rays','projectors','convergence','ppGround','heightTransfer']){$(id).checked=state[id];$(id).disabled=!construct}$('wire').setAttribute('aria-pressed',String(state.wire));
- $('constructionInfo').textContent=all?`${forward.length} forward corners, including hidden geometry.`:key?'Representative guides. Click a corner to trace it.':state.construction==='selected'?(selected?'Selected corner and incident edges.':'Click a furniture footprint corner.'):'Construction lines hidden.';
+ $('constructionInfo').textContent = all
+  ? tr(`Sommets devant l’observateur, y compris les sommets masqués (${forward.length}).`,
+       `Corners in front of the observer, including hidden corners (${forward.length}).`)
+  : key
+   ? tr('Sélectionnez un sommet pour suivre sa projection.', 'Select a corner to trace its projection.')
+   : state.construction === 'selected'
+    ? (selected
+       ? tr('Tracés du sommet sélectionné et des arêtes qui y aboutissent.', 'Guides for the selected corner and its incident edges.')
+       : tr('Sélectionnez un angle de l’emprise du meuble.', 'Select a corner of the furniture footprint.'))
+    : tr('Tracés de construction masqués.', 'Construction lines hidden.');
 }
-function drawSection(t){const x0=956,x1=1100,y0=425,y1=305,depth=t.depth,d=dist(),extent=Math.max(depth,d),hp=state.h+(t.height-state.h)*d/depth,bp=state.h-state.h*d/depth;let zMax=Math.max(state.h,t.height,hp,0),zMin=Math.min(0,bp,hp),k=Math.min((x1-x0-12)/extent,(y0-y1-14)/Math.max(.5,zMax-zMin),24),xx=v=>x0+v*k,yy=h=>y0-(h-zMin)*k;let ep=[xx(0),yy(state.h)],pp=xx(d),obj=xx(depth),top=[obj,yy(t.height)],base=[obj,yy(0)],pTop=[pp,yy(hp)],pBase=[pp,yy(bp)];let yTop=Math.min(ep[1],top[1],pTop[1])-9,yBottom=Math.max(base[1],pBase[1])+6;let s=`<rect x="${x0-7}" y="${y1-26}" width="${x1-x0+12}" height="${y0-y1+37}" fill="white" fill-opacity=".94" pointer-events="none"/>`+text([x0,y1-10],'Section A','caption')+line([x0,yy(0)],[x1,yy(0)],C.gray,.7)+line([pp,yTop],[pp,yBottom],C.eye,.9)+line(top,base,C.ink,1.2)+line(ep,depth<d?pTop:top,C.sel,.8,dash)+line(ep,depth<d?pBase:base,C.sel,.8,dash)+line(pTop,pBase,C.sel,1.5)+circle(ep,2.6,'white',C.eye,1)+text([pp,yTop-4],'PP','tiny',C.eye,'middle')+text([ep[0],ep[1]+13],'SP','tiny',C.eye,'middle');return s}
+function drawSection(t){const x0=956,x1=1100,y0=425,y1=305,depth=t.depth,d=dist(),extent=Math.max(depth,d),hp=state.h+(t.height-state.h)*d/depth,bp=state.h-state.h*d/depth;let zMax=Math.max(state.h,t.height,hp,0),zMin=Math.min(0,bp,hp),k=Math.min((x1-x0-12)/extent,(y0-y1-14)/Math.max(.5,zMax-zMin),24),xx=v=>x0+v*k,yy=h=>y0-(h-zMin)*k;let ep=[xx(0),yy(state.h)],pp=xx(d),obj=xx(depth),top=[obj,yy(t.height)],base=[obj,yy(0)],pTop=[pp,yy(hp)],pBase=[pp,yy(bp)];let yTop=Math.min(ep[1],top[1],pTop[1])-9,yBottom=Math.max(base[1],pBase[1])+6;let s=`<rect x="${x0-7}" y="${y1-26}" width="${x1-x0+12}" height="${y0-y1+37}" fill="white" fill-opacity=".94" pointer-events="none"/>`+text([x0,y1-10],tr('Coupe A','Section A'),'caption')+line([x0,yy(0)],[x1,yy(0)],C.gray,.7)+line([pp,yTop],[pp,yBottom],C.eye,.9)+line(top,base,C.ink,1.2)+line(ep,depth<d?pTop:top,C.sel,.8,dash)+line(ep,depth<d?pBase:base,C.sel,.8,dash)+line(pTop,pBase,C.sel,1.5)+circle(ep,2.6,'white',C.eye,1)+text([pp,yTop-4],'PP','tiny',C.eye,'middle')+text([ep[0],ep[1]+13],tr('PS','SP'),'tiny',C.eye,'middle');return s}
 let queued=false;function schedule(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;render()})}}
 function svgPoint(e){const p=sheet.createSVGPoint();p.x=e.clientX;p.y=e.clientY;let q=p.matrixTransform(sheet.getScreenCTM().inverse());return [q.x,q.y]}
 function toWorld(p){return [(p[0]-OX)/K,(OY-p[1])/K]}
@@ -246,7 +386,37 @@ for(const id of ['rays','projectors','convergence','ppGround','heightTransfer'])
 $('wire').addEventListener('click',()=>{state.wire=!state.wire;schedule()});$('reset').addEventListener('click',()=>{state=defaults();furniture='chair';$('furniture').value=furniture;dims=[...sizes.chair];rebuild()});
 // Expose read-only inspection helpers for local tests, without dependencies.
 window.perspectiveModel={get state(){return structuredClone(state)},get mesh(){return {faces:M.faces.length,edges:M.segments.length}},project(p){let c=cam(p);return c[1]>.015?proj(c):null},get vanishingPoints(){return [vp(0),vp(1)]}};
-render();
+
+const languageNodes = [...document.querySelectorAll('[data-en], [data-en-label]')]
+ .flatMap(element => [['en', 'textContent'], ['enLabel', 'aria-label']]
+  .filter(([key]) => Object.hasOwn(element.dataset, key))
+  .map(([key, target]) => {
+   const fr = target === 'textContent' ? element.textContent : element.getAttribute(target);
+   return { element, target, fr, en: element.dataset[key] };
+  }));
+const languageLinks = [...document.querySelectorAll('.languages a')];
+
+function syncLanguage() {
+ const english = location.hash === '#en';
+ const language = english ? 'en' : 'fr';
+ document.documentElement.lang = language;
+ for (const {element, target, fr, en} of languageNodes) {
+  const value = english ? en : fr;
+  if (target === 'textContent') element.textContent = value;
+  else element.setAttribute(target, value);
+ }
+ for (const link of languageLinks) {
+  link.setAttribute('aria-current', String(link.hreflang === language));
+ }
+ const navigation = document.querySelector('[data-language-path]');
+ navigation.href = navigation.dataset.languagePath + (english ? '#en' : '');
+ numberFormat = new Intl.NumberFormat(language, {maximumFractionDigits: 2});
+ angleFormat = new Intl.NumberFormat(language, {maximumFractionDigits: 1});
+ render();
+}
+
+window.addEventListener('hashchange', syncLanguage);
+syncLanguage();
 </script>
 </body>
 </html>

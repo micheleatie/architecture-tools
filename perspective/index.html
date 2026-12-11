@@ -144,7 +144,7 @@ summary { color: var(--accent); font-weight: 550; cursor: pointer }
   <header>
     <a href="../index.html" data-language-path="../index.html">← Architecture Tools</a>
     <h1>Perspective</h1>
-    <a class="furniture-link" href="../mobilier/index.html" data-en="Furniture Perspective →">Perspective du mobilier →</a>
+    <a class="furniture-link" href="../mobilier/index.html" data-language-path="../mobilier/index.html" data-en="Furniture Perspective →">Perspective du mobilier →</a>
     <nav class="languages" aria-label="Langue" data-en-label="Language">
       <a href="#fr" lang="fr" hreflang="fr" aria-label="Français" aria-current="true">FR</a>
       <a href="#en" lang="en" hreflang="en" aria-label="English">EN</a>
@@ -643,8 +643,9 @@ function syncLanguage() {
  for (const link of languageLinks) {
   link.setAttribute('aria-current', String(link.hreflang === document.documentElement.lang));
  }
- const navigation = document.querySelector('[data-language-path]');
- navigation.href = navigation.dataset.languagePath + (english ? '#en' : '');
+ for (const link of document.querySelectorAll('[data-language-path]')) {
+  link.href = link.dataset.languagePath + (english ? '#en' : '');
+ }
  numberFormat = new Intl.NumberFormat(document.documentElement.lang, {maximumFractionDigits:2});
  preciseNumberFormat = new Intl.NumberFormat(document.documentElement.lang, {minimumFractionDigits:2,maximumFractionDigits:2});
  syncZoomButton();
